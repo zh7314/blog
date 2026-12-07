@@ -1,0 +1,21 @@
+{{- $root := . -}}
+<nav id="sb-list" class="sb-root">
+  <a class="sb-link sb-root-link{{ if $root.IsHome }} active{{ end }}" href="{{ "" | relLangURL }}">{{ i18n "home" }}</a>
+  {{ range site.Sections }}
+  {{ $sec := . }}
+  {{ $items := where site.RegularPages "Section" $sec.Section }}
+  <div class="sb-group expanded">
+    <button class="sb-group-btn" type="button" aria-expanded="true" data-sb-group>
+      <span class="sb-chev"></span><span class="sb-label">{{ $sec.LinkTitle }}</span><span class="sb-count">{{ len $items }}</span>
+    </button>
+    <div class="sb-group-box">
+      <ul class="sb-items">
+        <li><a class="sb-link{{ if eq $root.RelPermalink $sec.RelPermalink }} active{{ end }}" href="{{ $sec.RelPermalink }}">{{ i18n "overview" }}</a></li>
+        {{ range $items.ByLinkTitle }}
+        <li><a class="sb-link{{ if eq .RelPermalink $root.RelPermalink }} active{{ end }}" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+        {{ end }}
+      </ul>
+    </div>
+  </div>
+  {{ end }}
+</nav>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale | default "zh-CN" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if and .Title (ne .Title .Site.Title) }}{{ .Title }} · {{ end }}{{ .Site.Title }}</title>
+  {{ with .Description | default .Site.Params.description }}<meta name="description" content="{{ . }}">{{ end }}
+  {{ $css := resources.Get "css/main.css" }}
+  {{ $blog := resources.Get "css/blog.css" }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+  {{ with $blog }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+  <link rel="stylesheet" href="{{ "vendor/viewerjs/viewer.min.css" | relURL }}">
+</head>
+<body class="{{ if .IsHome }}vp-home{{ end }}">
+  <header class="vp-navbar">
+    <div class="vp-navbar-left">
+      <button id="sb-toggle" class="sb-toggle" type="button" aria-label="{{ i18n "navToggle" }}" aria-controls="vp-sidebar">☰</button>
+      <a class="brand" href="{{ "" | relLangURL }}">{{ .Site.Title }}</a>
+    </div>
+    <nav class="lang">
+      <button id="search-open" class="search-open" type="button" aria-label="{{ i18n "searchFull" }}">
+        <span class="search-open-label">{{ i18n "searchFull" }}</span><span class="kbd">Ctrl K</span>
+      </button>
+      {{ $p := .RelPermalink }}
+      {{ $other := cond (eq site.Language.Lang "en") "zh" "en" }}
+      {{ $target := "" }}
+      {{ with .Translations }}{{ $target = (index . 0).RelPermalink }}{{ end }}
+      {{ if not $target }}
+        {{ range hugo.Sites }}{{ if eq .Language.Lang $other }}{{ $target = .Home.RelPermalink }}{{ end }}{{ end }}
+      {{ end }}
+      <a href="{{ $target }}">{{ if eq site.Language.Lang "en" }}简体中文{{ else }}English{{ end }}</a>
+    </nav>
+  </header>
+  <div id="search-modal" hidden>
+    <div class="search-box" role="dialog" aria-modal="true" aria-label="{{ i18n "searchFull" }}">
+      <input class="search-input" type="search" autocomplete="off" spellcheck="false">
+      <div class="search-status"></div>
+      <div class="search-results"></div>
+      <div class="search-hint"></div>
+    </div>
+  </div>
+  <div class="vp-shell">
+    <aside class="vp-sidebar" id="vp-sidebar" aria-label="{{ i18n "navSidebar" }}">
+      {{ partial "sidebar.html" . }}
+    </aside>
+    <main class="vp-doc">
+      {{ block "main" . }}{{ .Content }}{{ end }}
+    </main>
+  </div>
+  <script>window.__vpBase = "{{ "" | relLangURL }}"; window.__vpWorker = "{{ "js/search-worker.js" | relURL }}";</script>
+  <script src="{{ "js/sidebar.js" | relURL }}" defer></script>
+  <script src="{{ "js/spa.js" | relURL }}" defer></script>
+  <script src="{{ "js/search.js" | relURL }}" defer></script>
+  {{ partial "viewer-init.html" . }}
+</body>
+</html>

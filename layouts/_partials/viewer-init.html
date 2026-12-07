@@ -1,0 +1,43 @@
+{{- /* Viewer.js 全屏预览：等价原 vitepress-plugin-viewerjs 插件行为
+     1) 条目图外层是 <a target="_blank">，点击会被链接抢走 → 捕获阶段 preventDefault
+     2) 正文所有图片交给 Viewer，点击即全屏放大/缩放/旋转
+     3) 暴露 window.__vpViewerInit，供侧边栏局部刷新（spa.js）后重新绑定 */ -}}
+<script src="{{ "vendor/viewerjs/viewer.min.js" | relURL }}"></script>
+<script>
+(function () {
+  var viewer = null, bound = false;
+  function init() {
+    var root = document.querySelector('.vp-doc');
+    if (!root || typeof Viewer === 'undefined') return;
+    if (viewer) { try { viewer.destroy(); } catch (e) {} viewer = null; }
+    if (!root.querySelector('img')) return;
+    // 拦截图片外层链接的默认跳转，改由 Viewer 全屏（只绑一次，绑在稳定的 .vp-doc 上）
+    if (!bound) {
+      root.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a');
+        if (a && a.querySelector('img') && root.contains(a)) e.preventDefault();
+      }, true);
+      bound = true;
+    }
+    viewer = new Viewer(root, {
+      navbar: false,
+      title: function (img) { return (img && img.alt) || ''; },
+      toolbar: {
+        zoomIn: 1, zoomOut: 1, oneToOne: 1, reset: 1, rotateLeft: 1, rotateRight: 1,
+        prev: 1, next: 1
+      },
+      keyboard: true,
+      transition: false,   /* 大图（千万像素级）做动画缩放会逐帧重绘，极卡，关掉 */
+      loading: true,
+      zoomRatio: 0.12,
+      toggleOnDblclick: true
+    });
+  }
+  window.__vpViewerInit = init;
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>

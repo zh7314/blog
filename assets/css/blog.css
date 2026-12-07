@@ -1,0 +1,36 @@
+/* 骨架补充样式：main.css 是参考站原样式，这里只补正文层级与窄屏行为 */
+
+.vp-doc h3 { font-size: 16px; margin: 22px 0 8px; }
+.vp-doc h4 { font-size: 15px; margin: 18px 0 6px; }
+.vp-doc hr { border: 0; border-top: 1px solid var(--vp-c-divider); margin: 28px 0; }
+.vp-doc ul, .vp-doc ol { padding-left: 22px; }
+.vp-doc code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: .875em;
+  background: var(--vp-c-bg-alt);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+
+/* 窄屏：参考站按桌面文档设计，补顶栏收缩与表格横向滚动 */
+@media (max-width: 767px) {
+  .vp-navbar { padding: 0 12px; gap: 8px; }
+  .vp-navbar-left { flex: 1 1 auto; min-width: 0; }
+  .vp-navbar .brand {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 15px;
+  }
+  .vp-navbar .lang { flex: none; display: flex; align-items: center; gap: 10px; }
+  .search-open { margin-right: 0; padding: 3px 8px; }
+  .search-open .kbd { display: none; }
+  .vp-shell { display: block; }
+  .vp-doc h1 { font-size: 22px; }
+  .vp-doc table { display: block; overflow-x: auto; white-space: nowrap; }
+  .vp-doc th, .vp-doc td { white-space: normal; }
+  .vp-doc td a { white-space: nowrap; }
+  .vp-doc .jm-img .img-hover > a > img { max-width: 100%; max-height: 60vh; }
+}

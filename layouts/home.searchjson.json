@@ -1,0 +1,7 @@
+{{- $docs := slice -}}
+{{- range .Site.RegularPages -}}
+  {{- $text := .Plain | plainify -}}
+  {{- if gt (len $text) 4000 -}}{{- $text = substr $text 0 4000 -}}{{- end -}}
+  {{- $docs = $docs | append (dict "title" .Title "url" .RelPermalink "text" $text) -}}
+{{- end -}}
+{{- $docs | jsonify -}}

@@ -1,0 +1,51 @@
+# map-vitepress-site 的 Hugo 骨架：中文 /zh/，英文 /en/
+# 只保留模板、样式、脚本与少量示例页面（合集见 content/*/），不含 public 镜像
+baseURL = "https://zh7314.github.io/blog/"
+title = "古地图与专著"
+enableRobotsTXT = true
+enableGitInfo = false
+buildStats = false
+
+# 条目页保留原站的 .html 深链（由各页 front matter 的 url 决定），其余用目录式 URL
+disableKinds = ["taxonomy", "term"]
+
+defaultContentLanguage = "zh"
+defaultContentLanguageInSubdir = true
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true   # 条目页里的 <div class="jm-img"> 等原样保留
+  [markup.highlight]
+    codeFences = false
+
+# 首页额外输出站内搜索索引：/zh/search.json、/en/search.json
+[outputs]
+  home = ["html", "searchjson"]
+
+[outputFormats.searchjson]
+  mediaType = "application/json"
+  baseName = "search"
+  isPlainText = true
+  notAlternative = true
+
+[params]
+  description = "古地图与专著的本地离线镜像：Hugo 骨架与示例页面"
+
+[languages]
+  [languages.zh]
+    label = "简体中文"
+    locale = "zh-CN"
+    contentDir = "content/zh"
+    weight = 1
+    title = "古地图与专著"
+    [languages.zh.params]
+      description = "古地图与专著的本地离线镜像：中文页面"
+  [languages.en]
+    label = "English"
+    locale = "en-US"
+    contentDir = "content/en"
+    weight = 2
+    title = "Ancient Maps & Monographs"
+    [languages.en.params]
+      description = "Local mirror of Ancient Maps & Monographs: English pages"
