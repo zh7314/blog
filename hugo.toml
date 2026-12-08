@@ -1,6 +1,6 @@
 # map-vitepress-site 的 Hugo 骨架：中文 /zh/，英文 /en/
 # 只保留模板、样式、脚本与少量示例页面（合集见 content/*/），不含 public 镜像
-baseURL = "https://zh7314.github.io/blog/"
+baseURL = "https://zh7314.github.io/"
 title = "古地图与专著"
 enableRobotsTXT = true
 enableGitInfo = false
@@ -49,3 +49,38 @@ defaultContentLanguageInSubdir = true
     title = "Ancient Maps & Monographs"
     [languages.en.params]
       description = "Local mirror of Ancient Maps & Monographs: English pages"
+
+# ---------------------------------------------------------------
+# 顶栏主菜单：按语言各配一份，name 是显示文案，weight 决定顺序
+# pageRef 相对内容目录解析（content/<lang>/...），不用写路径前缀
+# 想指向外部链接时把 pageRef 换成 url = "https://..."
+# ---------------------------------------------------------------
+[[languages.zh.menus.main]]
+  name = "主页"
+  pageRef = "/"
+  weight = 10
+
+[[languages.zh.menus.main]]
+  name = "项目"
+  pageRef = "/projects"
+  weight = 20
+
+[[languages.zh.menus.main]]
+  name = "自我介绍"
+  pageRef = "/about"
+  weight = 30
+
+[[languages.en.menus.main]]
+  name = "Home"
+  pageRef = "/"
+  weight = 10
+
+[[languages.en.menus.main]]
+  name = "Projects"
+  pageRef = "/projects"
+  weight = 20
+
+[[languages.en.menus.main]]
+  name = "About"
+  pageRef = "/about"
+  weight = 30

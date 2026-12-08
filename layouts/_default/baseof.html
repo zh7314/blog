@@ -16,6 +16,13 @@
     <div class="vp-navbar-left">
       <button id="sb-toggle" class="sb-toggle" type="button" aria-label="{{ i18n "navToggle" }}" aria-controls="vp-sidebar">☰</button>
       <a class="brand" href="{{ "" | relLangURL }}">{{ .Site.Title }}</a>
+      {{ with site.Menus.main }}
+      <nav class="vp-menu" aria-label="{{ i18n "navMenu" }}">
+        {{ range . }}
+        <a href="{{ .URL }}"{{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }} class="active"{{ end }}>{{ .Name }}</a>
+        {{ end }}
+      </nav>
+      {{ end }}
     </div>
     <nav class="lang">
       <button id="search-open" class="search-open" type="button" aria-label="{{ i18n "searchFull" }}">
