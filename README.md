@@ -1,4 +1,4 @@
-# map-vitepress-site 骨架（Hugo 双语站）
+# map-vitepress-site 骨架（Hugo 双语站）111
 
 `F:\map\map-vitepress-site` 的最小可用副本：**只保留骨架**——Hugo 模板、样式、脚本、双语配置，加上 `zh/`、`en/` 里两个合集作为示例页面；`public/` 图片镜像不整体复制，只取示例页引用到的图片。
 
