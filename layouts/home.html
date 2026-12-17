@@ -1,0 +1,39 @@
+{{ define "main" }}
+<div class="home-intro">
+  {{ .Content }}
+</div>
+
+<section class="home-section">
+  <h2 class="home-h2">{{ i18n "latestPosts" }}</h2>
+  <ul class="home-post-list">
+    {{ $posts := where site.RegularPages "Section" "posts" }}
+    {{ range first 6 $posts.ByWeight }}
+    <li class="home-post">
+      <a class="home-post-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+      <div class="home-post-meta">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+        {{ with .Description }}<span class="home-post-desc">{{ . }}</span>{{ end }}
+      </div>
+    </li>
+    {{ end }}
+  </ul>
+</section>
+
+<section class="home-section">
+  <h2 class="home-h2">{{ i18n "collections" }}</h2>
+  <div class="home-collections">
+    {{ range site.Sections.ByWeight }}
+    {{ $sec := . }}
+    {{ $items := where site.RegularPages "Section" $sec.Section }}
+    <a class="home-collection" href="{{ $sec.RelPermalink }}">
+      <span class="home-collection-head">
+        <span class="home-collection-title">{{ $sec.LinkTitle }}</span>
+        <span class="home-collection-count">{{ len $items }} {{ i18n "postsUnit" }}</span>
+      </span>
+      {{ with $sec.Description }}<span class="home-collection-desc">{{ . }}</span>{{ end }}
+      <span class="home-collection-more">{{ i18n "viewCollection" }} →</span>
+    </a>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

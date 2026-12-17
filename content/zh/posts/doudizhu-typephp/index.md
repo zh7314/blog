@@ -2,9 +2,12 @@
 title: "doudizhu-typephp"
 date: 2026-12-17
 weight: 4
+description: "Three.js 3D 斗地主 + TypePHP/Swoole AOT 后端的全栈项目，支持单机 AI 与 WebSocket 联机对战"
 ---
 
 # doudizhu-typephp
+
+## 项目地址：https://github.com/zh7314/doudizhu-typephp
 
 3D 斗地主全栈项目：**Three.js 前端（`web_ui`）+ TypePHP/Swoole AOT 后端（`ddz-typephp`）**。单机模式对阵两位 AI，联机模式三位真人通过 WebSocket 实时对战（服务端权威判牌）。
 

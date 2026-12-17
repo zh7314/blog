@@ -2,6 +2,7 @@
 title: "六个 PHP / Rust / Go 框架跑同一套接口，差在哪里"
 date: 2026-12-17
 weight: 1
+description: "同机、同 MySQL、同接口语义下的六框架压测：解释差距来自事件循环、协程、JIT 还是虚拟化层"
 ---
 
 # 六个 PHP / Rust / Go 框架跑同一套接口，差在哪里

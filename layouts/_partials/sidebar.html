@@ -1,7 +1,7 @@
 {{- $root := . -}}
 <nav id="sb-list" class="sb-root">
   <a class="sb-link sb-root-link{{ if $root.IsHome }} active{{ end }}" href="{{ "" | relLangURL }}">{{ i18n "home" }}</a>
-  {{ range site.Sections }}
+  {{ range site.Sections.ByWeight }}
   {{ $sec := . }}
   {{ $items := where site.RegularPages "Section" $sec.Section }}
   <div class="sb-group expanded">

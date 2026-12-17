@@ -2,6 +2,7 @@
 title: "TypePHP Skeleton 框架介绍"
 date: 2026-12-17
 weight: 2
+description: "基于 TypePHP + Swoole 的 AOT 常驻进程 Web 框架骨架：设计、性能画像与边界"
 ---
 
 # TypePHP Skeleton 框架介绍

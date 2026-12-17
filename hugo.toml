@@ -55,7 +55,7 @@ defaultContentLanguageInSubdir = true
 # 想指向外部链接时把 pageRef 换成 url = "https://..."
 # ---------------------------------------------------------------
 [[languages.zh.menus.main]]
-  name = "主页"
+  name = "博客"
   pageRef = "/"
   weight = 10
 
@@ -70,7 +70,7 @@ defaultContentLanguageInSubdir = true
   weight = 30
 
 [[languages.en.menus.main]]
-  name = "Home"
+  name = "Blog"
   pageRef = "/"
   weight = 10
 

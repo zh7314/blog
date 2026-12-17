@@ -2,6 +2,7 @@
 title: "windows容器虚拟化后端性能对比 wsl2/vmm/Kiri"
 date: 2026-12-17
 weight: 3
+description: "同一副镜像在 Docker VMM、DD-WSL2、Kiri 三种虚拟化后端下的 API 吞吐与文件挂载对比"
 ---
 
 # windows容器虚拟化后端性能对比 wsl2/vmm/Kiri

@@ -60,3 +60,81 @@
   .vp-navbar .vp-menu { gap: 12px; margin-left: 12px; }
   .vp-navbar .vp-menu a { font-size: 13px; }
 }
+
+/* 首页：侧栏保留（三个栏目常驻可见），正文显示最新文章与合集预览 */
+.vp-home .vp-sidebar { display: block; }
+
+.home-intro { margin-bottom: 8px; }
+
+.home-section { margin-top: 28px; }
+.home-h2 {
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--vp-c-divider);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+}
+
+/* 最新博客文章 */
+.home-post-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.home-post {
+  padding: 12px 16px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: var(--vp-c-bg);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.home-post:hover { border-color: #c7d2fe; box-shadow: 0 2px 10px rgba(37, 99, 235, .08); }
+.home-post-title {
+  display: inline-block;
+  color: #2563eb;
+  font-size: 15.5px;
+  font-weight: 600;
+  text-decoration: none;
+  line-height: 1.5;
+}
+.home-post-title:hover { text-decoration: underline; }
+.home-post-meta {
+  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+  line-height: 1.6;
+}
+.home-post-meta time { flex: none; font-variant-numeric: tabular-nums; }
+
+/* 合集预览 */
+.home-collections {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+.home-collection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  text-decoration: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.home-collection:hover { border-color: #c7d2fe; box-shadow: 0 2px 10px rgba(37, 99, 235, .08); text-decoration: none; }
+.home-collection-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.home-collection-title { font-size: 15.5px; font-weight: 700; color: var(--vp-c-text-1); }
+.home-collection-count {
+  flex: none;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--vp-c-bg-alt);
+  color: var(--vp-c-text-2);
+  font-size: 12px;
+}
+.home-collection-desc { flex: 1 1 auto; font-size: 13.5px; line-height: 1.65; color: var(--vp-c-text-2); }
+.home-collection-more { font-size: 13px; color: #2563eb; }
