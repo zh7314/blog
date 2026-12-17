@@ -11,7 +11,7 @@
     <div class="sb-group-box">
       <ul class="sb-items">
         <li><a class="sb-link{{ if eq $root.RelPermalink $sec.RelPermalink }} active{{ end }}" href="{{ $sec.RelPermalink }}">{{ i18n "overview" }}</a></li>
-        {{ range $items.ByLinkTitle }}
+        {{ range $items.ByWeight }}
         <li><a class="sb-link{{ if eq .RelPermalink $root.RelPermalink }} active{{ end }}" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
         {{ end }}
       </ul>

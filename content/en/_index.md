@@ -1,23 +1,14 @@
 ---
-title: "Ancient Maps & Monographs"
+title: "Tech Blog"
 ---
 
-# Ancient Maps & Monographs — local mirror
+# Tech Blog
 
-This is the Hugo skeleton of `map-vitepress-site`: templates, styles, sidebar, search and image viewer all come from the original site. Only two collections from `en/` and `zh/` are kept as samples; the `public/` mirror is not copied wholesale.
+All articles are currently available in Simplified Chinese only. Switch to 简体中文 in the top-right corner to read them.
 
-## Collections included
-
-| Collection | Items | Images |
-| --- | ---: | ---: |
-| [National Library of Jamaica – Historical Maps](/blog/en/nlj-jamaica/) | 5 | 5 |
-| [Mari El National Library Rare Books & Photos](/blog/en/nb-mariel/) | 2 | 20 |
-
-## What the skeleton covers
-
-- Top navigation, left directory tree, item tables, item pages with image walls (Viewer.js full-screen preview)
-- Per-language search index, opened with `Ctrl K` or `/`
-- Every page has a counterpart in the other language, switchable in the top-right corner
-- Same deep-link shape as the original: item pages live at `…/items/<item>.html`
-
-> The 88k pages and the `public/` image mirror of the original site are not in this repository. To rebuild the whole site, put `zh/`, `en/` and `public/` next to `hugo-site/` and build.
+| # | Article |
+| ---: | --- |
+| 1 | [六个 PHP / Rust / Go 框架跑同一套接口，差在哪里](/blog/zh/posts/php-rust-go-framework-benchmark/) |
+| 2 | [TypePHP Skeleton 框架介绍](/blog/zh/posts/typephp-skeleton-intro/) |
+| 3 | [windows容器虚拟化后端性能对比 wsl2/vmm/Kiri](/blog/zh/posts/windows-container-backends-wsl2-vmm-kiri/) |
+| 4 | [doudizhu-typephp](/blog/zh/posts/doudizhu-typephp/) |
