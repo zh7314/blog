@@ -12,8 +12,11 @@
 ```text
 blog/
 ├── .github/
+│   ├── scripts/
+│   │   └── gitalk_init.py                  # 扫描文章，预建缺失的 Gitalk Issue
 │   └── workflows/
-│       └── hugo.yaml                       # GitHub Pages 构建 + 部署
+│       ├── hugo.yaml                       # GitHub Pages 构建 + 部署
+│       └── gitalk-init.yml                 # 推送时自动初始化 Gitalk Issue
 ├── assets/
 │   └── css/
 │       ├── main.css                        # 站点主样式
@@ -137,7 +140,13 @@ hugo server -D --baseURL http://localhost:1313/
      proxy = "https://cors-anywhere.azm.workers.dev/https://github.com/login/oauth/access_token"
    ```
 
-4. 推送部署后打开任意文章页，用 `admin` 里的 GitHub 账号点「使用 GitHub 登录」授权，页面会调用 GitHub API 在该仓库创建一条 `Gitalk` label 的 Issue 存放本页评论；之后访客登录 GitHub 即可评论。
+4. 推送部署后打开任意文章页，用 `admin` 里的 GitHub 账号点「使用 GitHub 登录」授权。Gitalk 会把每页评论存成该仓库里的一条 Issue（标签 `Gitalk` + `md5(RelPermalink)`）。
+
+**自动初始化 Issue**：`.github/workflows/gitalk-init.yml` 在每次推送到 `main` 且 `content/**/posts/**` 等有变化时运行 `.github/scripts/gitalk_init.py`，扫描所有文章页（按与模板相同的 `md5(RelPermalink)` 计算 id），用 `GITHUB_TOKEN` 自动补齐缺失的 `Gitalk` / `<id>` 标签并创建对应 Issue，已有 Issue 的文章跳过，可重复执行。也可在 Actions 页手动触发 `Init Gitalk Issues`。本地只查看计划不调用 API：
+
+```bash
+GITALK_DRY_RUN=1 python .github/scripts/gitalk_init.py
+```
 
 注意：`proxy` 是 Gitalk 登录换 token 时用的 CORS 代理，默认是 cors-anywhere 的官方 worker，第一次使用可能需要到 <https://cors-anywhere.azm.workers.dev/> 点一下启用，或换成自己部署的代理；如果经常 403/超时，优先怀疑它。`client_secret` 会随静态页面下发，这是 Gitalk 的固有设计，介意的话改用 giscus（GitHub Discussions，无需 OAuth App 和代理）。
 

@@ -1,0 +1,33 @@
+name: Init Gitalk Issues
+
+# 每次推送到 main（或手动触发）扫描 content/<lang>/posts/ 下的文章，
+# 为还没有对应 Issue 的文章预建 Gitalk 评论区（labels: Gitalk, md5(RelPermalink)）
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "content/**/posts/**"
+      - ".github/scripts/gitalk_init.py"
+      - ".github/workflows/gitalk-init.yml"
+      - "hugo.toml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: "gitalk-init"
+  cancel-in-progress: false
+
+jobs:
+  init:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Create missing Gitalk issues
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITALK_LABEL: Gitalk
+        run: python3 .github/scripts/gitalk_init.py
