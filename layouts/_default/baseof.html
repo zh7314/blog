@@ -53,10 +53,11 @@
       {{ block "main" . }}{{ .Content }}{{ end }}
     </main>
   </div>
-  <script>window.__vpBase = "{{ "" | relLangURL }}"; window.__vpWorker = "{{ "js/search-worker.js" | relURL }}";</script>
+  <script>window.__vpBase = "{{ "" | relLangURL }}"; window.__vpWorker = "{{ "js/search-worker.js" | relURL }}"; window.__vpGitalk = {{ (site.Params.gitalk | default dict) | jsonify | safeJS }};</script>
   <script src="{{ "js/sidebar.js" | relURL }}" defer></script>
   <script src="{{ "js/spa.js" | relURL }}" defer></script>
   <script src="{{ "js/search.js" | relURL }}" defer></script>
+  <script src="{{ "js/comments.js" | relURL }}" defer></script>
   {{ partial "viewer-init.html" . }}
 </body>
 </html>

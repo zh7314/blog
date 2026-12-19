@@ -83,3 +83,24 @@ defaultContentLanguageInSubdir = true
   name = "About"
   pageRef = "/about"
   weight = 30
+
+# ---------------------------------------------------------------
+# 评论区：Gitalk（基于 GitHub Issues，界面同 goravel.dev 文档）
+# 启用步骤：
+#   1. 仓库 Settings → Features 确认 Issues 已勾选
+#   2. GitHub → Settings → Developer settings → OAuth Apps → New OAuth App
+#      Homepage URL 与 Authorization callback URL 都填 https://zh7314.github.io/blog/
+#   3. 把生成的 Client ID / Client secrets 填到下面 client_id / client_secret
+#   4. 部署后首次访问文章页，用 admin 里的账号点「使用 GitHub 登录」初始化该页 Issue
+# 每篇文章的评论按页面路径哈希（md5 RelPermalink）区分，中英文各自独立；
+# 只有 content/<lang>/posts/ 下的文章会显示评论区。
+# ---------------------------------------------------------------
+[params.gitalk]
+  owner = "zh7314"
+  repo = "blog"
+  admin = ["zh7314"]
+  client_id = "Ov23liaSqdUXppn09BZ5"
+  client_secret = "23dbc7932d3641ae9d4b2100614551ccd4159f59"
+  labels = "Gitalk"
+  per_page = 10
+  proxy = "https://cors-anywhere.azm.workers.dev/https://github.com/login/oauth/access_token"

@@ -1,0 +1,10 @@
+{{- $g := site.Params.gitalk -}}
+{{- if and (eq .Section "posts") $g $g.client_id -}}
+<section class="gitalk-wrap" aria-label="comments">
+  <div id="gitalk-container"
+       data-id="{{ md5 .RelPermalink }}"
+       data-lang="{{ if eq site.Language.Lang "en" }}en{{ else }}zh-CN{{ end }}"
+       data-css="{{ "vendor/gitalk/gitalk.min.css" | relURL }}"
+       data-js="{{ "vendor/gitalk/gitalk.min.js" | relURL }}"></div>
+</section>
+{{- end -}}

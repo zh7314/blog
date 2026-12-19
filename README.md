@@ -53,17 +53,22 @@ blog/
 │   │   └── single.html                     # 文章页
 │   └── _partials/
 │       ├── sidebar.html                    # 侧栏，按 site.Sections 渲染，文章倒序
+│       ├── comments.html                   # 评论区容器（仅 posts 文章页，配了 gitalk 才输出）
 │       └── viewer-init.html                # Viewer.js 图片全屏预览
 ├── static/
 │   ├── js/
 │   │   ├── sidebar.js                      # 折叠、状态记忆、当前页高亮
 │   │   ├── spa.js                          # 站内软导航
 │   │   ├── search.js                       # 搜索入口（/ 或 Ctrl+K 唤起）
-│   │   └── search-worker.js                # Worker 内全文检索与打分
+│   │   ├── search-worker.js                # Worker 内全文检索与打分
+│   │   └── comments.js                     # Gitalk 评论区按需加载与初始化
 │   └── vendor/
-│       └── viewerjs/
-│           ├── viewer.min.js
-│           └── viewer.min.css
+│       ├── viewerjs/
+│       │   ├── viewer.min.js
+│       │   └── viewer.min.css
+│       └── gitalk/                         # Gitalk 1.8.0 评论组件（本地化，不依赖外网 CDN）
+│           ├── gitalk.min.js
+│           └── gitalk.min.css
 ├── .gitignore                              # public/、resources/、.hugo_build.lock、.DS_Store、.doubao/
 ├── hugo.toml                               # baseURL、双语、searchjson 输出、markup
 └── README.md
@@ -101,6 +106,40 @@ hugo server -D --baseURL http://localhost:1313/
 ```
 
 > `hugo server` 写出的 `public/` 里带的是 `localhost` 和 livereload 脚本，只是本地热更新产物，不要提交；`public/` 已在 `.gitignore` 中。想在本地看线上效果，执行 `hugo --gc --minify --baseURL "https://zh7314.github.io/blog/"` 后起一个静态服务器查看。
+
+## 评论（Gitalk）
+
+评论区用 **Gitalk**（基于 GitHub Issues，界面同 goravel.dev 文档：GitHub 登录、Markdown 输入/预览、表情回应）。评论内容就是仓库里对应的 Issue，不需要数据库或服务器。
+
+- 只有 `content/<lang>/posts/` 下的文章会渲染评论区（`layouts/_default/single.html` 引入 `_partials/comments.html`），`/about`、`/projects` 等页面不显示。
+- 每篇文章的 Gitalk `id` 取页面 `RelPermalink` 的 md5（避开 Gitalk 的 50 字符上限），中英文页各自独立一份评论；`language` 按站点语言自动切 `zh-CN` / `en`。
+- `spa.js` 软导航替换内容后会调用 `window.__vpCommentsInit()` 重新挂载评论区。
+- `[params.gitalk]` 里 `client_id` / `client_secret` 为空时，页面不输出评论区容器，不影响构建。
+
+**启用步骤（一次性）：**
+
+1. 仓库 `zh7314/blog` → **Settings → Features** 确认 **Issues** 已勾选。
+2. 打开 GitHub **Settings → Developer settings → OAuth Apps → New OAuth App**：
+   - Application name：随意，如 `zh7314-blog-gitalk`
+   - Homepage URL：`https://zh7314.github.io/blog/`
+   - Authorization callback URL：`https://zh7314.github.io/blog/`
+3. 注册后把 **Client ID** 和 **Client secrets** 填进 `hugo.toml` 的 `[params.gitalk]`：
+
+   ```toml
+   [params.gitalk]
+     owner = "zh7314"
+     repo = "blog"
+     admin = ["zh7314"]
+     client_id = "你的 Client ID"
+     client_secret = "你的 Client secrets"
+     labels = "Gitalk"
+     per_page = 10
+     proxy = "https://cors-anywhere.azm.workers.dev/https://github.com/login/oauth/access_token"
+   ```
+
+4. 推送部署后打开任意文章页，用 `admin` 里的 GitHub 账号点「使用 GitHub 登录」授权，页面会调用 GitHub API 在该仓库创建一条 `Gitalk` label 的 Issue 存放本页评论；之后访客登录 GitHub 即可评论。
+
+注意：`proxy` 是 Gitalk 登录换 token 时用的 CORS 代理，默认是 cors-anywhere 的官方 worker，第一次使用可能需要到 <https://cors-anywhere.azm.workers.dev/> 点一下启用，或换成自己部署的代理；如果经常 403/超时，优先怀疑它。`client_secret` 会随静态页面下发，这是 Gitalk 的固有设计，介意的话改用 giscus（GitHub Discussions，无需 OAuth App 和代理）。
 
 ## 发布
 

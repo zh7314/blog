@@ -138,3 +138,7 @@
 }
 .home-collection-desc { flex: 1 1 auto; font-size: 13.5px; line-height: 1.65; color: var(--vp-c-text-2); }
 .home-collection-more { font-size: 13px; color: #2563eb; }
+
+/* 评论区（Gitalk） */
+.gitalk-wrap { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--vp-c-divider); }
+#gitalk-container .gt-header-textarea, #gitalk-container .gt-header-textarea:hover { background-color: var(--vp-c-bg-alt); }

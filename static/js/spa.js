@@ -22,6 +22,7 @@
     document.body.classList.toggle('vp-home', doc.body.classList.contains('vp-home'));
     window.scrollTo(0, 0);
     if (typeof window.__vpViewerInit === 'function') window.__vpViewerInit();
+    if (typeof window.__vpCommentsInit === 'function') window.__vpCommentsInit();
     if (typeof window.__sbSetActive === 'function') {
       try { window.__sbSetActive(new URL(url, location.href).pathname); } catch (e) {}
     }
