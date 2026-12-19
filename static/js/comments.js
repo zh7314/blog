@@ -51,7 +51,7 @@
         admin: admin,
         id: el.getAttribute('data-id'),
         language: el.getAttribute('data-lang') || 'zh-CN',
-        labels: cfg.labels || 'Gitalk',
+        labels: [cfg.labels || 'Gitalk'],
         perPage: cfg.per_page || 10,
         distractionFreeMode: false
       };
