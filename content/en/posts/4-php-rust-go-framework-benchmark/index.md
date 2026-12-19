@@ -1,7 +1,8 @@
 ---
 title: "Six PHP / Rust / Go Frameworks, One API: Where Do They Differ?"
 date: 2026-12-17
-weight: 1
+weight: 4
+slug: "php-rust-go-framework-benchmark"
 description: "Six frameworks on one machine, one MySQL and identical endpoint semantics — where the gap comes from: event loop, coroutines, JIT or virtualization"
 ---
 

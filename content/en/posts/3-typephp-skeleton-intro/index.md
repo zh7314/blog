@@ -1,7 +1,8 @@
 ---
 title: "TypePHP Skeleton Framework Introduction"
 date: 2026-12-17
-weight: 2
+weight: 3
+slug: "typephp-skeleton-intro"
 description: "An AOT-compiled persistent-process web framework skeleton on TypePHP + Swoole: design, performance profile and boundaries"
 ---
 

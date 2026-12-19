@@ -1,7 +1,8 @@
 ---
 title: "doudizhu-typephp"
 date: 2026-12-17
-weight: 4
+weight: 1
+slug: "doudizhu-typephp"
 description: "Three.js 3D 斗地主 + TypePHP/Swoole AOT 后端的全栈项目，支持单机 AI 与 WebSocket 联机对战"
 ---
 

@@ -2,6 +2,7 @@
 title: "PHP's Route Debate Is Really About China, the US and Europe's Market Structures"
 date: 2026-09-11T10:02:53+08:00
 weight: 5
+slug: "php-routes-china-us-europe"
 description: "China talks webman / Hyperf persistent processes, the US compromises with Octane, Europe sticks to Laravel / Symfony + FPM + OPcache — three PHP routes explained by population, language and market fragmentation"
 ---
 

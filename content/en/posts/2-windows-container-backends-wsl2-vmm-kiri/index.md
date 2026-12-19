@@ -1,7 +1,8 @@
 ---
 title: "Windows Container Virtualization Backends Compared: WSL2 / VMM / Kiri"
 date: 2026-12-17
-weight: 3
+weight: 2
+slug: "windows-container-backends-wsl2-vmm-kiri"
 description: "The same images on Docker VMM, DD-WSL2 and Kiri: API throughput and file-mount comparison across three virtualization backends"
 ---
 

@@ -1,7 +1,8 @@
 ---
 title: "doudizhu-typephp"
 date: 2026-12-17
-weight: 4
+weight: 1
+slug: "doudizhu-typephp"
 description: "A full-stack 3D Dou Dizhu game: Three.js frontend + TypePHP/Swoole AOT backend, single-player AI and real-time online play over WebSocket"
 ---
 
