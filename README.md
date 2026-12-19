@@ -1,12 +1,11 @@
-# 古地图与专著 · Hugo 双语站骨架
+# 技术博客 · Hugo 双语站
 
-`F:\map\map-vitepress-site` 的最小可用副本：只保留 Hugo 模板、样式、脚本与双语配置，加上两个合集作为示例页面。`public/` 图片镜像不整体复制，只取示例页引用到的图片。
+基于 Hugo 的中英文双语技术博客：PHP / Rust / Go 框架性能、容器虚拟化与项目实战。站点挂在 GitHub Pages 项目子路径 `/blog/` 下，由 GitHub Actions 构建并部署。
 
-- 线上地址：<https://zh7314.github.io/blog/>（仓库 `zh7314/blog`，站点挂在 `/blog/` 子路径）
+- 线上地址：<https://zh7314.github.io/blog/>（仓库 `zh7314/blog`）
 - 中文 `/zh/`（默认语言），英文 `/en/`
-- 条目页沿用原站的 `.html` 深链：`…/items/<条目>.html`
 - 构建：Hugo extended ≥ 0.146，CI 固定 `0.171.1`
-- 规模：67 个文件 / 约 3.3 MB，其中图片 25 张
+- 文章列表：首页「最新博客文章」、`/posts/` 合集页、左侧栏均为**倒序**（最新在前）
 
 ## 目录结构
 
@@ -14,89 +13,85 @@
 blog/
 ├── .github/
 │   └── workflows/
-│       └── hugo.yaml                  # GitHub Pages 构建 + 部署
+│       └── hugo.yaml                       # GitHub Pages 构建 + 部署
 ├── assets/
 │   └── css/
-│       ├── main.css                   # 原站样式，未改
-│       └── blog.css                   # 补齐 h3/h4、代码块、窄屏
+│       ├── main.css                        # 站点主样式
+│       └── blog.css                        # 补齐 h3/h4、代码块、窄屏
 ├── content/
-│   ├── zh/                            # 中文内容（默认语言）
-│   │   ├── _index.md                  # 首页
-│   │   ├── nlj-jamaica/
-│   │   │   ├── _index.md              # 合集页
-│   │   │   └── items/                 # 5 个条目
-│   │   │       ├── 1747_kidd-s-new-plan-of-the-city-of-kingston.md
-│   │   │       ├── 4958_map-of-jamaica.md
-│   │   │       ├── 7396_elevation-and-plan-of-an-improved-sugar-mill-by-edward-.md
-│   │   │       ├── 8234_map-of-jamaica.md
-│   │   │       └── 8237_west-india-islands.md
-│   │   └── nb-mariel/
-│   │       ├── _index.md              # 合集页
-│   │       └── items/                 # 2 个条目
-│   │           ├── 01_Книжные_памятники_Республики_Марий_Эл.md
-│   │           └── 02_История_города_Йошкар-Ола_в_фотографиях_(краеведение).md
-│   └── en/                            # 英文内容，目录与 zh/ 一一对应
+│   ├── zh/                                 # 中文内容（默认语言）
+│   │   ├── _index.md                       # 首页
+│   │   ├── posts/
+│   │   │   ├── _index.md                   # 博客文章合集页（手写倒序表格）
+│   │   │   ├── 1-doudizhu-typephp/
+│   │   │   │   ├── index.md                # weight: 1，slug: doudizhu-typephp
+│   │   │   │   └── images/                 # 文章配图（6 张 png）
+│   │   │   ├── 2-windows-container-backends-wsl2-vmm-kiri/index.md
+│   │   │   ├── 3-typephp-skeleton-intro/index.md
+│   │   │   ├── 4-php-rust-go-framework-benchmark/index.md
+│   │   │   └── 5-php-routes-china-us-europe/index.md
+│   │   ├── projects/
+│   │   │   ├── _index.md                   # 项目介绍合集页
+│   │   │   └── intro.md
+│   │   └── about/
+│   │       ├── _index.md                   # 自我介绍合集页
+│   │       └── about-me.md
+│   └── en/                                 # 英文内容，目录与 zh/ 一一对应
 │       ├── _index.md
-│       ├── nlj-jamaica/               # 同名 _index.md + 同 5 个条目
-│       └── nb-mariel/                 # 同名 _index.md + 同 2 个条目
+│       ├── posts/                          # 同名 1~5 文章目录 + _index.md
+│       ├── projects/
+│       └── about/
 ├── i18n/
-│   ├── zh.yaml                        # 中文界面文案
-│   └── en.yaml                        # 英文界面文案
+│   ├── zh.yaml                             # 中文界面文案
+│   └── en.yaml                             # 英文界面文案
 ├── layouts/
+│   ├── home.html                           # 首页：最新博客文章（倒序取前 6）+ 合集预览
+│   ├── home.searchjson.json                # 生成 /<lang>/search.json 搜索索引
 │   ├── _default/
-│   │   ├── baseof.html                # 页面骨架
-│   │   ├── list.html                  # 首页 / 合集页
-│   │   └── single.html                # 条目页
-│   ├── _partials/
-│   │   ├── sidebar.html               # 侧栏，按 site.Sections 服务端渲染
-│   │   └── viewer-init.html           # Viewer.js 图片全屏预览
-│   └── home.searchjson.json           # 生成 /<lang>/search.json 搜索索引
+│   │   ├── baseof.html                     # 页面骨架（资源走 relURL / relLangURL）
+│   │   ├── list.html                       # 合集页（渲染 _index.md 内容）
+│   │   └── single.html                     # 文章页
+│   └── _partials/
+│       ├── sidebar.html                    # 侧栏，按 site.Sections 渲染，文章倒序
+│       └── viewer-init.html                # Viewer.js 图片全屏预览
 ├── static/
 │   ├── js/
-│   │   ├── sidebar.js                 # 折叠、状态记忆、当前页高亮
-│   │   ├── spa.js                     # 站内软导航，原样沿用
-│   │   ├── search.js                  # 搜索入口
-│   │   └── search-worker.js           # 检索与打分，仅改索引取数路径
-│   ├── vendor/
-│   │   └── viewerjs/
-│   │       ├── viewer.min.js
-│   │       └── viewer.min.css
-│   ├── nlj-jamaica/                   # 条目图片，每目录 1 张
-│   │   ├── 1747_kidd-s-new-plan-of-the-city-of-kingston/1747_kidd-s-new-plan-of-the-city-of-kingston_1.jpg
-│   │   ├── 4958_map-of-jamaica/4958_map-of-jamaica_1.jpg
-│   │   ├── 7396_elevation-and-plan-of-an-improved-sugar-mill-by-edward-/7396_…-_1.jpg
-│   │   ├── 8234_map-of-jamaica/8234_map-of-jamaica_1.jpg
-│   │   └── 8237_west-india-islands/8237_west-india-islands_1.jpg
-│   ├── nb-mariel/
-│   │   ├── 01_Книжные_памятники_Республики_Марий_Эл/meta.txt
-│   │   └── 02_История_города_Йошкар-Ола_в_фотографиях_(краеведение)/
-│   │       ├── 02_1-132.jpg … 02_1-143.jpg   # 12 张
-│   │       └── meta.txt
-│   └── share_same/
-│       └── nb-mariel/
-│           └── 01_Книжные_памятники_Республики_Марий_Эл/   # 8 张共享图
-│               ├── 01_Грамматика_черемисского_языка_1775.jpg
-│               ├── 01_Древние_редкие_книги_рис1.jpg … рис5.jpg
-│               ├── 01_Древняя_история_о_народах_1749.jpg
-│               └── 01_Сапаев_Симфониетта.jpg
-├── .gitignore                         # public/、resources/、.hugo_build.lock、.DS_Store、.doubao/
-├── hugo.toml                          # baseURL、双语、searchjson 输出、markup
+│   │   ├── sidebar.js                      # 折叠、状态记忆、当前页高亮
+│   │   ├── spa.js                          # 站内软导航
+│   │   ├── search.js                       # 搜索入口（/ 或 Ctrl+K 唤起）
+│   │   └── search-worker.js                # Worker 内全文检索与打分
+│   └── vendor/
+│       └── viewerjs/
+│           ├── viewer.min.js
+│           └── viewer.min.css
+├── .gitignore                              # public/、resources/、.hugo_build.lock、.DS_Store、.doubao/
+├── hugo.toml                               # baseURL、双语、searchjson 输出、markup
 └── README.md
 ```
 
 ## 关键约定
 
-- **双语一一对应**：`content/zh/` 与 `content/en/` 下同名、同层级的目录与文件，缺一边就不完整
-- **合集结构**：`<合集>/_index.md` 是合集页，`<合集>/items/*.md` 是条目页；条目的 URL 由各页 front matter 的 `url` 决定，保留 `.html` 结尾
-- **图片位置**：条目图放 `static/<合集>/<条目>/`，URL 为 `/blog/<合集>/<条目>/<文件>`；被多个条目复用的图放 `static/share_same/<合集>/`
-- **绝对链接前缀**：页面内已写死 `/blog/…` 前缀（`href="/blog/…"`、图片 `/blog/…`）。换域名或改成根路径部署时，要把内容里的 `/blog/` 统一替换
-- **侧栏与搜索自动跟随内容**：新增合集不需要改模板，侧栏按 `site.Sections` 渲染，搜索索引在构建时生成
+- **双语一一对应**：`content/zh/` 与 `content/en/` 下同名、同层级的目录与文件，缺一边就不完整；新增或重命名文章时两边同步操作。
+- **文章是 Page Bundle**：每篇文章一个目录 `content/<lang>/posts/<序号>-<英文短名>/`，正文固定叫 `index.md`，文章配图放同目录 `images/` 下，用相对路径引用。
+- **序号与 weight 一致，数字越大越新**：目录前缀 `1-` 最旧、`5-` 最新，front matter 的 `weight` 填同一个数字。三处展示统一按 `weight` 降序：
+  - 首页「最新博客文章」：`layouts/home.html`，`sort $posts "Weight" "desc"` 取前 6；
+  - 侧栏：`layouts/_partials/sidebar.html`，`sort $items "Weight" "desc"`；
+  - 合集页：`content/<lang>/posts/_index.md` 里的手写 Markdown 表格，人工按 `5 → 4 → 3 → 2 → 1` 排列。
+- **目录带序号，URL 不带序号**：每篇 front matter 里写了 `slug: "<英文短名>"`，所以访问地址仍是 `/blog/<lang>/posts/<英文短名>/`，站内互链不受目录改名影响。若想让 URL 也带序号，删掉该篇的 `slug` 行即可。
+- **新增一篇文章的步骤**：
+  1. 中英文各建目录 `content/<lang>/posts/<下一个序号>-<英文短名>/index.md`；
+  2. front matter 填 `title`、`date`、`description`、`weight: <序号>`、`slug: "<英文短名>"`；
+  3. 中英文 `posts/_index.md` 的表格顶部各加一行，序号用新序号；
+  4. 如需配图，放同目录 `images/`，中英文两份都要有。
+- **绝对链接前缀**：站内链接和图片路径写死 `/blog/…` 前缀（`href="/blog/…"`、`src="/blog/…"`）。换域名或改成根路径部署时，要把内容里的 `/blog/` 统一替换；模板内资源用 `relURL` / `relLangURL`，无需改动。
+- **侧栏与搜索自动跟随内容**：侧栏按 `site.Sections` / 文章 front matter 渲染，搜索索引 `/zh/search.json`、`/en/search.json` 在构建时由 `home.searchjson.json` 生成，新增文章不用改模板。
+- **站内搜索语言判断**：`static/js/search.js` 通过 `location.pathname.indexOf('/en/') !== -1` 识别英文页，兼容 `/blog/` 子路径。
 
 ## 本地运行
 
 ```bash
-hugo server -D            # http://localhost:1313/blog/
-hugo --gc --minify        # 生成 public/
+hugo server -D            # http://localhost:1313/blog/ ，带热更新
+hugo --gc --minify        # 生成 public/（用 hugo.toml 里的 baseURL）
 ```
 
 `baseURL` 带 `/blog/`，本地预览地址同样是 `http://localhost:1313/blog/`，直接访问 `http://localhost:1313/` 会 404。只想用根路径预览时临时覆盖：
@@ -104,6 +99,8 @@ hugo --gc --minify        # 生成 public/
 ```bash
 hugo server -D --baseURL http://localhost:1313/
 ```
+
+> `hugo server` 写出的 `public/` 里带的是 `localhost` 和 livereload 脚本，只是本地热更新产物，不要提交；`public/` 已在 `.gitignore` 中。想在本地看线上效果，执行 `hugo --gc --minify --baseURL "https://zh7314.github.io/blog/"` 后起一个静态服务器查看。
 
 ## 发布
 
