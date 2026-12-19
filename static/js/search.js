@@ -4,7 +4,7 @@
   var modal = document.getElementById('search-modal');
   if (!openBtn || !modal) return;
 
-  var lang = location.pathname.indexOf('/en/') === 0 ? 'en' : 'zh';
+  var lang = location.pathname.indexOf('/en/') !== -1 ? 'en' : 'zh';
   var isEn = lang === 'en';
   var T = isEn
     ? { placeholder: 'Search full text', loading: 'Building index…', noRes: 'No results for', count: 'results', hint: '↑↓ to navigate · Enter to open · Esc to close' }
