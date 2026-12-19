@@ -7,7 +7,7 @@
   <h2 class="home-h2">{{ i18n "latestPosts" }}</h2>
   <ul class="home-post-list">
     {{ $posts := where site.RegularPages "Section" "posts" }}
-    {{ range first 6 $posts.ByWeight }}
+    {{ range first 6 (sort $posts "Weight" "desc") }}
     <li class="home-post">
       <a class="home-post-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
       <div class="home-post-meta">

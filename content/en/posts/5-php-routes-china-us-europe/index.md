@@ -104,7 +104,27 @@ A few takeaways from the table:
 2. **These were never the same class of workload.** Traffic to content sites and shops can largely be absorbed by caches and CDNs, so the engineering focus is "keep requests away from PHP"; Chinese persistent frameworks instead target high-concurrency APIs on a small number of machines, where the focus is "every request itself must be fast".
 3. **Laravel does not look bad in this table**, but those are optimized numbers; anyone who has run it on default FPM knows what the real experience is like.
 
-## 5. This is not about who is more advanced
+## 5. Europe has an async route too: ReactPHP, AMPHP and the coroutine debate with Swoole
+
+Saying Europe defaults to FPM does not mean Europe has no async or persistent-process solutions. Quite the opposite: several of the most influential **pure-PHP async projects** in the PHP world come from the European community:
+
+- **ReactPHP**: a non-blocking I/O library built on an event loop, Promises and Streams, started around 2012 by Igor Wiedler and long maintained by Christian Lück and other European maintainers. It needs no C extension at all — `composer require react/http` gives you a persistent HTTP / WebSocket server, written in callback-plus-Promise style.
+- **AMPHP (Amp)**: started around 2015 by Niklas Keller (kelunik) and Aaron Piotrowski (trowski). Amp v2 was a coroutine implementation on top of generators; v3 is built directly on PHP 8.1 Fibers, with its own Revolt event loop, and reads like synchronous code with an explicit `await`.
+- Notably, the **Fibers RFC in PHP 8.1 was driven by kelunik and trowski**. The core only provided the low-level primitive for switching coroutine context — no built-in scheduler or event loop — leaving that space to userland solutions such as Amp / Revolt and ReactPHP.
+
+Swoole represents the other route: coroutines, an event loop and runtime hooks delivered as a C extension. Once hooks are enabled, blocking calls such as `PDO`, `Redis`, `curl` and `sleep` are transparently replaced with non-blocking implementations scheduled by the coroutine scheduler, so existing code runs inside coroutines almost unchanged. Hyperf and most Swoole applications in China take this path.
+
+The debate between the two routes centres on three points:
+
+1. **Coding style**: ReactPHP's callback / Promise chains nest easily; Amp v3 writes async code to look synchronous, at the cost of explicit `await`; Swoole goes furthest, aiming for "don't change the code, let the runtime make it coroutine-based".
+2. **The price of transparent hooks**: Swoole's runtime hooks cover a lot, but there is always some extension or function that is not hooked — miss one and it falls back to blocking, stalling the whole worker. Shared global state and static variables across coroutines also make concurrency bugs subtler. ReactPHP / Amp are the opposite: only calls to their own APIs are async; anything else is plain synchronous code with predictable behaviour, at the cost of rewriting your I/O layer against their APIs — your code is "colored".
+3. **Performance and deployment**: Swoole is a C extension with better peak performance, but it has to be installed and usually comes with a separate CLI process manager; container images, debugging and production troubleshooting differ from a traditional PHP-FPM setup. ReactPHP / Amp are plain Composer packages that run on stock PHP — faster with `ext-uv` or `ext-event`, falling back to `stream_select` without them — with a small operational burden, at the cost of peak throughput below a C extension.
+
+So the real picture of a European project is not "FPM only": **web requests default to FPM + Laravel / Symfony, while persistent workloads — long-lived connections, queue consumers, crawlers, IoT, WebSocket push — go to ReactPHP or Amp**, alongside Europe-built RoadRunner (an application server written in Go) and FrankenPHP (started by Kévin Dunglas, embedding PHP into Caddy). All of these feel like ordinary PHP projects: no special extension required, no need to change the whole team's coding model — a good fit for the European preference for a standard stack and maintainability.
+
+And precisely because this split has persisted, PHP core still has no built-in unified coroutine scheduler — only the low-level Fiber primitive — leaving the choice in userland. That is both a result of the debate and a reason it continues.
+
+## 6. This is not about who is more advanced
 
 Technical routes are never an aesthetic question; they are the optimum under a set of constraints.
 
@@ -114,7 +134,7 @@ Technical routes are never an aesthetic question; they are the optimum under a s
 
 The lesson for me is this: **when taking on European clients or overseas projects, what trips you up most is rarely performance — it's underestimating the workload that multilingual support, multi-site and compliance add to the design**. Estimate schedules with the Chinese "single language, single market + high concurrency" mindset and you will almost certainly come up short. Conversely, take the European "good enough is fine" mindset to a Chinese consumer business and it may fall over on launch day.
 
-## 6. Summary
+## 7. Summary
 
 In one sentence:
 
