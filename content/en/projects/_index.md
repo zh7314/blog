@@ -1,7 +1,7 @@
 ---
 title: "Projects"
 weight: 20
-description: "Projects I am working on: the TypePHP framework skeleton, a six-framework benchmark, a 3D Dou Dizhu game and this blog"
+description: "Projects I am working on: the TypePHP framework skeleton and a 3D Dou Dizhu game"
 ---
 
 # Projects

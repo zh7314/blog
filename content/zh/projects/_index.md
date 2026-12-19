@@ -1,7 +1,7 @@
 ---
 title: "项目介绍"
 weight: 20
-description: "在做的几个项目：TypePHP 框架骨架、六框架压测实验、3D 斗地主与这个博客"
+description: "在做的几个项目：TypePHP 框架骨架与 3D 斗地主"
 ---
 
 # 项目介绍
